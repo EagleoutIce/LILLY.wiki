@@ -1,5 +1,5 @@
 ### Voraussetzungen
-Notwendige Pakete: `make texlive-full`.
+Notwendige Pakete: `make, texlive-full`. Letzeres erfragt Jake bei der Installation!
 
 ### Repository klonen
 `git clone git@github.com:EagleoutIce/LILLY.git && cd LILLY`
