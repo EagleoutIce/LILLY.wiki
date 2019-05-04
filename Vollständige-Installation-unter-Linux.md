@@ -1,0 +1,11 @@
+### Voraussetzungen
+Notwendige Pakete: `make texlive-full`.
+
+### Repository klonen
+`git clone git@github.com:EagleoutIce/LILLY.git && cd LILLY`
+
+### Jake kompilieren
+`cd Jake/source/ && make`
+
+### Lilly installieren
+`lilly_jake -lilly-path: /absoluter/pfad/LILLY/Lilly install -debug`
