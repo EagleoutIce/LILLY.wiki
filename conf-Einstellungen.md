@@ -1,33 +1,72 @@
-# Mögliche Einstellungen für `.conf`-Dateien
+# Mögliche Einstellungen für Konfigurations (`.conf`)-Dateien
 
-### Allgemein
+---
+1. [Schnellstarter](#Schnellstarter)
+2. [Die Optionen im Detail](#options)
+    -  [Operation](#operations)
+    -  [Wichtige Einstellungen](#impset)
+---
 
+## Allgemeines
+
+Die mit Abstand wichtigste Einstellung trägt den schmucken Namen `operation` und gibt an, was genau Jake nun eigentlich mit den Daten die man im Entgegenwirft anstellen soll. Im Gegensatz zur Interpretation durch die Kommandozeile setzt Jake bei der Angabe einer Datei die auf `.tex` endet die Operation nicht automatisch auf `file_compile`! Es ist generell eine gute Praxis alle gewünschten Eigenschaften in einer Konfigurationsdatei anzugeben und nicht einfach nur auf Default-Werte zu vertrauen.
+
+### Schnellstarter
+
+Bevor dich die lange und ausführliche Erklärung erschlägt, hier eine einfache, praktische Konfigurationsdatei die bereits einige wichtige Funktionen einführt:
+```INI
+! Ich bin ein Kommentar !
+
+operation = file_compile    ! Operation: Kompiliere Datei in file            !
+file      = Dokument.tex    ! Die Datei die es zu kompilieren gilt           !
+
+lilly-show-boxmode = false  ! Der Name der Boxen soll nicht angezeigt werden !
+lilly-nameprefix = WAFFEL-  ! Namensbezeichner vor der PDF                   !
+
+lilly-vorlesung = ANA1      ! Es handelt sich um ein Dokument für Analysis 1 !
+lilly-semester  = 2         ! ANA1 wird von Lilly im 2. Semester gehandelt   !
 ```
-operation               Beschreibt was getan werden soll
-    *default: "help"
-    help                Zeigt diese Hilfe an
-    dump                Zeigt alle settings und ihre Werte an
-    file_compile        Erstellt ein makefile für settings["file"]
-    install             Versucht LILLY zu installieren
-    tokentest           Testet den Tokenizer auf seine Funktionalität
-    config              Lädt die Einstellungen aus der Datei 'file'
-    get                 Sucht nach Pattern in settings["what"]
-    update              Versucht Lilly & Jake zu aktualisieren
-  
-file                    Beschreibt die *.tex-Datei die bearbeitet werden soll
-    *default: "none.tex"
 
-debug                   Zusätzliche Debuginformationen ausgeben
-    *default: "false"
-    true/false          Debugmodus
+Gespeichert im aktuellen Verzeichnis als zum Beispiel `waffel.conf` kann durch den Befehl: `lilly_jake waffel.conf` die Datei geladen und Jake dementsprechend dazu veranlasst werden ein Makefile für `Dokument.tex` zu erstellen.
 
-path                    Zum Beispiel: Pfad zu LILLY
-    *default: "./"
+#### Mimimi es geht nichts!
 
-what                    Spezifikator, um was gehts?
-    *default: "(\\LILLYcommand)"
+<details>
+  <summary>Du hast das Limit an Konfigurationsaufrufen erreicht! Mehr erscheint wirklich nicht sinnvoll!</summary>
+  <p> A:&emsp; Dieser Fehler besagt, dass du vermutlich die Option "operation" nicht angibst (was Jake dazu verleitet endlos in der config-Hölle zu schmoren), oder dass du durch ein rekursives aufrufen von Konfigurationsaufrufen die maximale Tiefe erreicht hast. Aus Das-Macht-Sinn-Gründen wurde die maximale Tiefe an auf derart ausgeführten Aufrufen auf 5 beschränkt.</p>
+</details>
 
-```
+<a name="options"></a>
+
+## Die Optionen im Detail
+
+<a name="operations"></a>
+
+### Der Kern: Operation
+
+Alle gültigen Operationen sind im folgenden aufgelistet. Sie werden zudem durch den Befehl `lilly_jake help` ausgegeben und kurz erklärt. Der aktuelle Standartwert (`help`) ist Kursiv vermerkt. 
+
+| Bezeichner | Erklärung |
+| --- | --- |
+| *`help`*       | Zeigt die entsprechende Hilfe für Jake an.           |
+| `dump`         | Zeigt alle settings und ihre Werte an                |
+| `file_compile` | Erstellt ein makefile für [settings["file"]](#file)  |
+| `install`      | Versucht LILLY zu installieren                       |
+| `tokentest`    | Testet den Tokenizer auf seine Funktionalität        |
+| `config`       | Lädt die Einstellungen aus der Datei 'file'          |
+| `get`          | Sucht nach Pattern in [settings["what"]](#what)      |
+| `update`       | Versucht Lilly & Jake zu aktualisieren               |
+
+<a name="impset"></a>
+
+### Wichtige Einstellungen
+
+| Bezeichner | Standart | Typ     | Erklärung |
+| --- | --- | --- | --- |
+| <a name="file"></a>`file`     | none.tex | Text    | Beschreibt die Datei die bearbeitet werden soll  |
+| `debug`    | false    | Boolean | Zusätzliche Debuginformationen ausgeben          |
+| `path`     | ./       | Pfad    | Zum Beispiel: Pfad zu LILLY                      |
+
 
 ### Installation
 
@@ -128,3 +167,11 @@ lilly-author-mail       Author Email
 lilly-signatur-farbe    Farbe, die in in Lilly Dokumenten per Hcolor (und HBcolor) als Highlighting-Farbe definiert wird
     *default: "Leaf"
 ```
+
+### Spezifische
+
+<a name="what"></a>
+
+| Bezeichner | Standart | Typ     | Erklärung |
+| --- | --- | --- | --- |
+| `what`     | \\\\LILLYcommand | Text | Spezifikator, um was gehts?
