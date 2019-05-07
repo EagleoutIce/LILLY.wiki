@@ -12,3 +12,6 @@ Notwendige Pakete: `make, texlive-full`. Letzeres erfragt Jake bei der Installat
 
 ### Lilly aktualisieren
 Das Repository aktualisieren, Jake kompilieren und Lilly installieren mit: `lilly_jake update`
+
+### User-spezifische `conf`-Datei laden
+`lilly_jake update -path: ~/.lilly/user.conf`
